@@ -335,6 +335,11 @@ const SKILL_REGISTRY = [
         description: 'Post across LinkedIn, Twitter, Reddit, HN — drafts per-platform, posts from your browser',
         files: ['SKILL.md'],
     },
+    {
+        name: 'cold-email-sender',
+        description: 'Send cold emails from your real signed-in Gmail or Outlook — deduplicates, previews, sends one at a time',
+        files: ['SKILL.md'],
+    },
 ];
 async function cmdSkills() {
     const subcommand = args[1];

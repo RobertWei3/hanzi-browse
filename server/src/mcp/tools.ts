@@ -159,6 +159,18 @@ export const PROMPTS = [
       { name: "context", description: "Extra context: pain points, competitors to avoid, tone preference", required: false },
     ],
   },
+  {
+    name: "cold-email-sender",
+    description: "Send cold emails from your real signed-in email client (Gmail or Outlook). Parses recipient lists, deduplicates against a sent log, shows every email for approval, then sends one at a time via the browser. Handles compose UI quirks (contenteditable divs, not textareas). Logs every send and takes confirmation screenshots.",
+    arguments: [
+      { name: "recipients", description: "Email addresses — single address or comma-separated list / CSV", required: true },
+      { name: "subject", description: "Subject line for the emails", required: true },
+      { name: "body", description: "Email body text (plain text or HTML)", required: true },
+      { name: "client", description: "Email client to use: gmail (default) or outlook", required: false },
+      { name: "mode", description: "send (default) or draft — draft saves without sending", required: false },
+      { name: "context", description: "Extra context: CC/BCC addresses, attachments, schedule time, personalization fields", required: false },
+    ],
+  },
 ];
 
 // --- Skill file loader + prompt templates ---
@@ -271,6 +283,37 @@ Count: ${count}
 ${context ? `Extra context: ${context}` : ""}
 
 ${loadSkillContent("x-marketer")}`,
+          },
+        },
+      ],
+    };
+  },
+
+  "cold-email-sender": (args) => {
+    const recipients = args.recipients || "";
+    const subject = args.subject || "";
+    const body = args.body || "";
+    const client = args.client || "gmail";
+    const mode = args.mode || "send";
+    const context = args.context || "";
+
+    return {
+      description: "Send cold emails from your real signed-in email client",
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: `Send cold emails using the cold-email-sender skill.
+
+Recipients: ${recipients}
+Subject: ${subject}
+Body: ${body}
+Email client: ${client}
+Mode: ${mode}
+${context ? `Extra context: ${context}` : ""}
+
+${loadSkillContent("cold-email-sender")}`,
           },
         },
       ],
